@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phoo Thet Nwe</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle at top, #1f1135 0%, #0d0719 60%, #05020a 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+    }
+
+    /* Falling layer */
+    .rain-container {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .drop {
+      position: absolute;
+      top: -80px;
+      user-select: none;
+      white-space: nowrap;
+      will-change: transform, opacity;
+      animation: fall linear infinite;
+    }
+
+    .drop.text {
+      font-weight: 700;
+      color: #ffc2e2;
+      text-shadow: 0 0 10px rgba(255, 105, 180, 0.85);
+    }
+
+    .drop.heart {
+      color: #ff4d8d;
+      text-shadow: 0 0 10px rgba(255, 77, 141, 0.9);
+    }
+
+    .drop.note {
+      color: #9be7ff;
+      text-shadow: 0 0 10px rgba(120, 220, 255, 0.9);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(115vh) translateX(var(--drift, 0px)) rotate(var(--rot, 15deg));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rain-container" id="rain"></div>
+
+  <script>
+    const rain = document.getElementById('rain');
+    const hearts = ['❤', '💖', '💗', '💕'];
+    const notes = ['♪', '♫', '🎵', '🎶'];
+    const nameText = 'Phoo Thet Nwe';
+    const dropCount = 70;
+
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createDrop() {
+      const el = document.createElement('div');
+      el.classList.add('drop');
+
+      const r = Math.random();
+      if (r < 0.35) {
+        el.classList.add('text');
+        el.textContent = nameText;
+        el.style.fontSize = randomBetween(14, 24) + 'px';
+      } else if (Math.random() < 0.5) {
+        el.classList.add('heart');
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        el.style.fontSize = randomBetween(18, 34) + 'px';
+      } else {
+        el.classList.add('note');
+        el.textContent = notes[Math.floor(Math.random() * notes.length)];
+        el.style.fontSize = randomBetween(18, 34) + 'px';
+      }
+
+      el.style.left = randomBetween(0, 96) + 'vw';
+      el.style.animationDuration = randomBetween(4, 10) + 's';
+      el.style.animationDelay = randomBetween(-10, 0) + 's';
+      el.style.setProperty('--drift', randomBetween(-45, 45) + 'px');
+      el.style.setProperty('--rot', randomBetween(-25, 25) + 'deg');
+
+      return el;
+    }
+
+    for (let i = 0; i < dropCount; i++) {
+      rain.appendChild(createDrop());
+    }
+  </script>
+</body>
+</html>
